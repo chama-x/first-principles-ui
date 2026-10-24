@@ -1,0 +1,39 @@
+{
+  "name": "first-principles-ui",
+  "version": "1.0.0",
+  "description": "Asymmetric focal gravity, oklch design tokens, and mechanical anti-clutter linters for AI coding agents.",
+  "type": "module",
+  "bin": {
+    "first-principles-lint": "./scripts/lint.mjs",
+    "check-ui-ratios": "./scripts/check-ui-ratios.mjs"
+  },
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "check-ratios": "node scripts/check-ui-ratios.mjs",
+    "benchmark": "node scripts/scan-all-benchmarks.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chama-x/first-principles-ui.git"
+  },
+  "keywords": [
+    "agentskills",
+    "ai-agents",
+    "ui-design",
+    "anti-slop",
+    "design-tokens",
+    "oklch",
+    "antigravity",
+    "playwright"
+  ],
+  "author": "Chamath Thiwanka (https://github.com/chama-x)",
+  "license": "MIT",
+  "peerDependencies": {
+    "playwright": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}
