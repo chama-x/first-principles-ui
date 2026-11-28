@@ -20,7 +20,8 @@ export async function check(page, ctx) {
   return page.evaluate(() => {
     const H = window.__fpui;
     const out = [];
-    for (const el of H.allVisible('img, svg, [data-avatar], .avatar, [class*="avatar"], button, a[class*="btn"], a[class*="button"]')) {
+    const shown = (el) => H.isVisible(el) || (el.getBoundingClientRect().height >= 8 && H.cs(el).display !== 'none' && H.cs(el).visibility !== 'hidden'); // squeezed to 0px wide still counts
+    for (const el of [...document.body.querySelectorAll('img, svg, [data-avatar], .avatar, [class*="avatar"], button, a[class*="btn"], a[class*="button"]')].filter(shown)) {
       if (el.closest('[data-fluid-media], [data-viz]')) continue;
       const parent = el.parentElement;
       if (!parent) continue;

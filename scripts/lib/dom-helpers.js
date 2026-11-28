@@ -340,9 +340,10 @@ window.__fpui = (() => {
       return { raw, v, x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2, r };
     }).filter((t) => t.raw && /\d/.test(t.raw) && numericText(t.raw) && Number.isFinite(t.v));
     const cols = [];
+    // a tick column shares a left edge (start-anchored), right edge (end-anchored) or centre
     for (const t of ticks) {
-      const c = cols.find((col) => Math.abs(col.x - t.x) < 8);
-      if (c) c.ticks.push(t); else cols.push({ x: t.x, ticks: [t] });
+      const c = cols.find((col) => Math.abs(col.l - t.r.left) < 6 || Math.abs(col.rt - t.r.right) < 6 || Math.abs(col.x - t.x) < 6);
+      if (c) c.ticks.push(t); else cols.push({ x: t.x, l: t.r.left, rt: t.r.right, ticks: [t] });
     }
     const vertical = cols.filter((c) => c.ticks.length >= 3 && new Set(c.ticks.map((t) => Math.round(t.y))).size >= 3);
     const left = vertical.filter((c) => c.x < sr.left + sr.width * 0.3).sort((a, b) => a.x - b.x)[0];
