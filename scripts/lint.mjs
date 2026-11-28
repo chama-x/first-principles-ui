@@ -42,7 +42,7 @@ function hasTabular(attrs, classes) {
 
 // Global opt-in: tabular figures declared on html/body/:root/* in CSS, or a tabular-nums class on <html>/<body>/<main>.
 function globalTabular(content) {
-  return /(^|[\s,}])(html|body|:root|\*)\s*(,[^{]*)?\{[^}]*font-variant-numeric\s*:\s*[^;}]*tabular-nums/i.test(content)
+  return /(^|[\s,}>])(html|body|:root|\*)\s*(,[^{]*)?\{[^}]*font-variant-numeric\s*:\s*[^;}]*tabular-nums/i.test(content)
     || /<(html|body|main)\b[^>]*\btabular-nums\b/i.test(content);
 }
 
