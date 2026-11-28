@@ -1,0 +1,11 @@
+{
+  "intended": [
+    "flow-optical-center",
+    "spring-interruptibility",
+    "transition-all",
+    "transition-duration",
+    "linear-easing",
+    "flip-continuity",
+    "header-collision"
+  ]
+}

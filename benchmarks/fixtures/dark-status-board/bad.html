@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Status Board (bad)</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; background: #0b0d12; color: #e5e7eb; }
+.wrap { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.svc { background: #151821; border: 1px solid #2a2f3a; box-shadow: 0 12px 30px rgba(0,0,0,.6); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.svc.alert { background: #39ff14; color: #000; min-height: 260px; }
+.pill { align-self: flex-start; font-size: 12px; padding: 2px 10px; border-radius: 999px; background: #171a24; color: #cbd5e1; }
+.meta { color: #4b5563; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="svc alert"><strong>API gateway</strong><span class="pill">Degraded</span><span class="meta">Last deploy 2h ago</span></div><div class="svc"><strong>Billing</strong><span class="pill">Healthy</span><span class="meta">Last deploy 2h ago</span></div><div class="svc"><strong>Search</strong><span class="pill">Healthy</span><span class="meta">Last deploy 2h ago</span></div><div class="svc"><strong>Auth</strong><span class="pill">Healthy</span><span class="meta">Last deploy 2h ago</span></div></div>
+</body>
+</html>

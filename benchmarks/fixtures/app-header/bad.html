@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Header (bad)</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; color: #111; }
+header { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid #e5e7eb; }
+nav a { color: #333; text-decoration: none; padding: 12px 4px; font-size: 14px; }
+nav a:hover { background: #f3f4f6; }
+.icon-btn { width: 24px; height: 24px; border: 0; background: #eee; border-radius: 6px; transition: all 150ms ease; }
+.ph { display: flex; align-items: center; gap: 4px; padding: 24px 16px; }
+.ph h1 { font-size: 24px; margin: 0; white-space: nowrap; }
+.crumb { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.act { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; }
+</style>
+</head>
+<body>
+<header><strong>Northwind</strong><nav aria-label="Main"><a href="#">Inbox</a><a href="#">Issues</a><a href="#">Pull requests</a><a href="#">Projects</a><a href="#">Wiki</a><a href="#">Insights</a><a href="#">Security</a><a href="#">Settings</a></nav><button class="icon-btn" aria-label="Notifications">•</button><button class="icon-btn" aria-label="Help">?</button></header>
+<div class="ph"><h1>Quarterly infrastructure migration plan</h1><button class="act">Edit</button><button class="act">Share</button></div>
+<p style="padding: 0 16px">Path: <span class="crumb">workspace / platform / migrations / 2026 / q4 / plan</span></p>
+</body>
+</html>

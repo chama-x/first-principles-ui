@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article Reader (bad)</title>
+<style>
+body { margin: 0; font-family: Georgia, serif; color: #111; padding: 32px; font-size: 16px; }
+h1 { font-family: Impact, sans-serif; font-size: 40px; margin: 0 0 8px; }
+h2 { font-family: Verdana, sans-serif; font-size: 20px; text-transform: uppercase; }
+.dek { font-family: Arial, sans-serif; font-size: 17px; }
+.byline { font-family: "Courier New", monospace; font-size: 15px; }
+article p { max-width: 860px; }
+</style>
+</head>
+<body>
+<article><h1>How we cut build times in half</h1><p class="dek">A look behind the scenes... 🎉</p><p class="byline">By the platform team -- Nov 2026</p>
+<p>Please note that this post is long. Over the last quarter we moved every service to a shared remote cache, rewrote the slowest test suites, and stopped rebuilding dependencies that had not changed, which together brought the median CI run from 18 minutes down to 8.</p>
+<h2>What changed</h2><p>We started by measuring. Every pipeline now reports cache hit rates, queue time and test time separately, so regressions show up the day they land rather than a month later when someone finally complains in the channel.</p></article>
+</body>
+</html>

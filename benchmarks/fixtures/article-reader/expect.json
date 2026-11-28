@@ -1,0 +1,10 @@
+{
+  "intended": [
+    "prose-measure",
+    "display-tracking",
+    "font-family-bloat",
+    "orthography",
+    "zero-bit-copy",
+    "font-scale-ratio"
+  ]
+}

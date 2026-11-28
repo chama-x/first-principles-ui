@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saas Dashboard (good)</title>
+<style>
+:root {
+  --bg: #ffffff; --s1: #f3f4f6; --text: #1a1d23; --muted: #4a5260; --line: #d9dce3;
+  --accent: #2550c8; --on-accent: #ffffff; --danger: #b42318; --r: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px; }
+h1 { font-size: 48px; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+h2 { font-size: 24px; line-height: 1.25; margin: 0; }
+h3 { font-size: 18px; line-height: 1.3; margin: 0; }
+p { margin: 0; max-width: 36em; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; color: var(--muted); }
+.eyebrow { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 10px;
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; text-decoration: none; border: 0;
+  transition: transform 160ms var(--ease), opacity 160ms var(--ease); }
+.btn.quiet { background: var(--s1); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-1px); } }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 24px; max-width: 1120px; margin: 0 auto; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--text); text-decoration: none; border-radius: 8px; }
+.brand { font-weight: 700; font-size: 18px; }
+.card { background: var(--s1); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.num { font-variant-numeric: tabular-nums; }
+input, select, textarea { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; border: 1px solid #8a919e; border-radius: 8px; background: #fff; color: var(--text); width: 100%; }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+@media (max-width: 720px) { .top nav { display: none; } }
+.grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 16px; margin-top: 32px; }
+.anchor { grid-row: span 2; }
+.big { font-size: 48px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.delta { color: #146c2e; font-weight: 600; }
+.spark { width: 100%; height: 120px; margin-top: 16px; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .anchor { grid-row: auto; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="brand">Acme</span><nav aria-label="Primary"><a href="#">Overview</a><a href="#">Projects</a><a href="#">Customers</a><a href="#">Billing</a></nav><a class="btn" href="#">New project</a></header>
+<main class="wrap">
+<h1>Overview</h1>
+<div class="grid">
+  <div class="card anchor"><span class="small">Revenue this month</span><span class="big num">$48,210</span><span class="delta num">+12% vs October</span>
+    <div data-viz><svg class="spark" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Revenue trend"><polyline points="0,100 50,90 100,80 150,70 200,50 250,40 300,20" fill="none" stroke="#2550c8" stroke-width="3"/></svg></div></div>
+  <div class="card"><span class="small">Active users</span><span class="big num">2,431</span></div>
+  <div class="card"><span class="small">Churn</span><span class="big num">1.8%</span></div>
+</div>
+</main>
+</body>
+</html>

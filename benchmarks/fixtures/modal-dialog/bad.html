@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal Dialog (bad)</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; color: #111; }
+.page { padding: 32px; }
+.backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .4); backdrop-filter: blur(24px); }
+.modal { position: fixed; left: 50%; top: 32px; transform: translateX(-50%); width: min(480px, calc(100% - 32px)); background: #fff; border-radius: 16px; padding: 24px; animation: pop 600ms ease-out; }
+@keyframes pop { from { transform: translateX(-50%) scale(.5); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+.mh { display: flex; align-items: center; gap: 4px; }
+.mh h2 { font-size: 20px; margin: 0; }
+.x { min-width: 40px; min-height: 40px; border: 0; background: #f1f5f9; border-radius: 8px; }
+.btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #2563eb; color: #fff; transition: all 600ms linear; }
+</style>
+</head>
+<body>
+<div class="page"><h1 style="font-size:28px">Projects</h1><p>Your projects appear here.</p></div>
+<div class="backdrop"></div>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h2 id="mt">Delete project</h2><button class="x" aria-label="Close">×</button></div>
+<p>This removes the project and its 14 deployments for everyone on the team.</p><button class="btn">Delete project</button></div>
+</body>
+</html>

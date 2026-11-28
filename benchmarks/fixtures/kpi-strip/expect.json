@@ -1,0 +1,9 @@
+{
+  "intended": [
+    "cls-instability",
+    "standalone-num-align",
+    "text-ink-collision",
+    "uncontained-ink-bleed",
+    "font-scale-ratio"
+  ]
+}

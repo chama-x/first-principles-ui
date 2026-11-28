@@ -1,0 +1,10 @@
+{
+  "intended": [
+    "nav-choice",
+    "header-collision",
+    "target-size",
+    "hover-capability-gate",
+    "inline-truncate-noop",
+    "transition-all"
+  ]
+}

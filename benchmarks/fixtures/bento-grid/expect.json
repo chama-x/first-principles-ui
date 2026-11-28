@@ -1,0 +1,9 @@
+{
+  "intended": [
+    "bento-anchor",
+    "modulo-zero-grid",
+    "container-query-mismatch",
+    "concentric-radius",
+    "zipf-hierarchy"
+  ]
+}

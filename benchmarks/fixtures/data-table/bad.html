@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Table (bad)</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; color: #111; padding: 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid #ccc; padding: 4px 2px; text-align: left; overflow-wrap: anywhere; }
+.pill { background: #dcfce7; color: #14532d; border-radius: 999px; padding: 0 6px; font-size: 12px; }
+.trunc { display: inline; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1 style="font-size:24px">Invoices</h1><p>Filtered by: <span class="trunc">all customers, all regions, issued this quarter</span></p>
+<table><thead><tr><th>Customer</th><th>Invoice</th><th>Issued</th><th>Due date</th><th>Amount</th><th>Tax</th><th>Status</th></tr></thead><tbody>
+<tr><td>Northwind Traders International</td><td>INV-1042</td><td>12 November 2026</td><td>12 December 2026</td><td>1,240.00</td><td>99.20</td><td><span class="pill">Paid</span></td></tr>
+<tr><td>Globex Corporation</td><td>INV-1043</td><td>14 November 2026</td><td>14 December 2026</td><td>86.50</td><td>6.92</td><td><span class="pill">Paid</span></td></tr>
+<tr><td>Initech</td><td>INV-1044</td><td>15 November 2026</td><td>15 December 2026</td><td>12,900.00</td><td>1,032.00</td><td><span class="pill">Paid</span></td></tr>
+<tr><td>Umbrella Health</td><td>INV-1045</td><td>18 November 2026</td><td>18 December 2026</td><td>430.10</td><td>34.41</td><td><span class="pill">Paid</span></td></tr>
+</tbody></table>
+</body>
+</html>

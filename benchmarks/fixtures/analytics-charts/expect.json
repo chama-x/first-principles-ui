@@ -1,0 +1,12 @@
+{
+  "intended": [
+    "truncated-bar-baseline",
+    "log-bar-distortion",
+    "bubble-radius-squaring",
+    "viz-label-collision",
+    "spaghetti-series",
+    "mark-luminance-contrast",
+    "cvd-palette-separability",
+    "dual-axis-ambiguity"
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing Page (bad)</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #111; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+h1 { font-size: 28px; text-align: center; }
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.tier { border: 1px solid #ddd; box-shadow: 0 20px 40px rgba(0,0,0,.15); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.tier.hot { background: #ff00c8; color: #000; }
+.tier h2 { font-size: 20px; text-transform: uppercase; margin: 0; }
+.pop { font-size: 12px; background: #fef08a; color: #111; padding: 2px 10px; border-radius: 999px; align-self: flex-start; }
+.price { font-size: 32px; font-weight: 800; }
+.tier ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.tier li { display: flex; gap: 8px; align-items: center; }
+.cta { display: block; text-align: center; background: #111; color: #fff; padding: 12px; border-radius: 10px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap"><h1>🚀 Simple pricing for everyone...</h1><div class="tiers">
+<div class="tier"><span class="pop">Popular</span><h2>Starter plan</h2><div class="price">$9</div><ul><li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Unlimited projects</li><li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Priority support</li><li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Custom domains</li></ul><a class="cta" href="#">Choose plan</a></div>
+<div class="tier hot"><span class="pop">Popular</span><h2>Pro plan</h2><div class="price">$29</div><ul><li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Unlimited projects</li><li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Priority support</li><li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Custom domains</li></ul><a class="cta" href="#">Choose plan</a></div>
+<div class="tier"><span class="pop">Popular</span><h2>Team plan</h2><div class="price">$79</div><ul><li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Unlimited projects</li><li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Priority support</li><li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>Custom domains</li></ul><a class="cta" href="#">Choose plan</a></div>
+</div></div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "intended": [
+    "pill-boundary-saliency",
+    "hk-luminance-surge",
+    "chroma-budget",
+    "wcag-contrast",
+    "apca-contrast",
+    "boundary-exclusivity"
+  ]
+}

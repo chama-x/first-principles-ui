@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Palette (good)</title>
+<style>
+:root {
+  --bg: #ffffff; --s1: #f3f4f6; --text: #1a1d23; --muted: #4a5260; --line: #d9dce3;
+  --accent: #2550c8; --on-accent: #ffffff; --danger: #b42318; --r: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px; }
+h1 { font-size: 48px; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+h2 { font-size: 24px; line-height: 1.25; margin: 0; }
+h3 { font-size: 18px; line-height: 1.3; margin: 0; }
+p { margin: 0; max-width: 36em; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; color: var(--muted); }
+.eyebrow { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 10px;
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; text-decoration: none; border: 0;
+  transition: transform 160ms var(--ease), opacity 160ms var(--ease); }
+.btn.quiet { background: var(--s1); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-1px); } }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 24px; max-width: 1120px; margin: 0 auto; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--text); text-decoration: none; border-radius: 8px; }
+.brand { font-weight: 700; font-size: 18px; }
+.card { background: var(--s1); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.num { font-variant-numeric: tabular-nums; }
+input, select, textarea { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; border: 1px solid #8a919e; border-radius: 8px; background: #fff; color: var(--text); width: 100%; }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+@media (max-width: 720px) { .top nav { display: none; } }
+.palette { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 32px)); background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { padding: 10px 12px; min-height: 44px; border-radius: 8px; }
+.item[aria-selected="true"] { background: var(--s1); }
+.toast[data-state="closed"] { transition: opacity 150ms var(--ease); opacity: 0; }
+</style>
+</head>
+<body>
+<div class="palette" cmdk-root role="dialog" aria-label="Command menu"><input placeholder="Type a command" aria-label="Command"><ul class="items" role="listbox" aria-label="Commands"><li class="item" role="option" aria-selected="true">New issue</li><li class="item" role="option">Go to settings</li><li class="item" role="option">Switch theme</li></ul></div>
+<div class="toast" data-state="closed">Saved</div>
+</body>
+</html>

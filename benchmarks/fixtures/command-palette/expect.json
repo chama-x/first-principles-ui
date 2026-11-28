@@ -1,0 +1,7 @@
+{
+  "intended": [
+    "high-freq-motion",
+    "flip-continuity",
+    "transition-duration"
+  ]
+}

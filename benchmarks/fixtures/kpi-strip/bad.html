@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kpi Strip (bad)</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; color: #111; padding: 24px; }
+.kpis { display: flex; flex-direction: column; gap: 24px; max-width: 320px; }
+.kpi { position: relative; padding: 16px 0; border-bottom: 1px solid #e5e7eb; }
+.kpi .v { display: block; font-size: 32px; font-weight: 700; text-align: right; }
+.kpi .l { position: absolute; top: 24px; left: 0; font-size: 14px; color: #333; }
+.chip { display: inline-block; width: 60px; white-space: nowrap; font-size: 13px; background: #fee2e2; color: #7f1d1d; border-radius: 6px; padding: 2px 6px; }
+.banner { height: 240px; background: #f1f5f9; }
+</style>
+</head>
+<body>
+<div id="slot"></div><h1 style="font-size:24px">This week</h1><div class="kpis">
+<div class="kpi"><span class="l">Monthly recurring revenue</span><span class="v">$1,284,920</span></div>
+<div class="kpi"><span class="l">Seats</span><span class="v">8,412</span><span class="chip">Over quota by 12 seats</span></div></div>
+<script>requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { const b = document.createElement('div'); b.className = 'banner'; document.getElementById('slot').appendChild(b); }, 50)));</script>
+</body>
+</html>

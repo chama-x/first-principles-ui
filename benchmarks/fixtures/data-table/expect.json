@@ -1,0 +1,11 @@
+{
+  "intended": [
+    "tabular-nums",
+    "table-vertical-borders",
+    "mobile-table-crush",
+    "table-layout-stability",
+    "bouma-crowding",
+    "repeated-garnish",
+    "inline-truncate-noop"
+  ]
+}

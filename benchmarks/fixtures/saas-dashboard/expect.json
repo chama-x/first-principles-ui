@@ -1,0 +1,17 @@
+{
+  "intended": [
+    "zipf-hierarchy",
+    "card-density",
+    "repeated-garnish",
+    "boundary-exclusivity",
+    "gestalt-proximity",
+    "wcag-contrast",
+    "apca-contrast",
+    "font-scale-ratio",
+    "nav-choice",
+    "heading-tautology",
+    "display-tracking",
+    "mobile-card-crush",
+    "container-query-mismatch"
+  ]
+}
