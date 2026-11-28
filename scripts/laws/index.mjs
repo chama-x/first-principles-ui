@@ -67,9 +67,15 @@ export { GUIDANCE } from './guidance.mjs';
 export function selectLaws(only) {
   if (!only || !only.length) return LAWS;
   const want = new Set(only.map((s) => s.trim().toLowerCase()).filter(Boolean));
-  const picked = LAWS.filter((l) => want.has(l.id) || want.has(l.ruleId.toLowerCase()) || want.has(l.docsSlug) || want.has(l.category.toLowerCase()));
-  const known = new Set(LAWS.flatMap((l) => [l.id, l.ruleId.toLowerCase(), l.docsSlug, l.category.toLowerCase()]));
+  const catKeys = (c) => {
+    const lc = c.toLowerCase();
+    const slug = lc.replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return [lc, slug, lc.split(/[\s&]+/)[0]];
+  };
+  const keys = (l) => [l.id, l.ruleId.toLowerCase(), l.docsSlug, ...catKeys(l.category)];
+  const picked = LAWS.filter((l) => keys(l).some((k) => want.has(k)));
+  const known = new Set(LAWS.flatMap(keys));
   const unknown = [...want].filter((w) => !known.has(w));
-  if (unknown.length) throw new Error(`Unknown law id(s): ${unknown.join(", ")}`);
+  if (unknown.length) throw new Error(`Unknown law id(s) or category: ${unknown.join(", ")}`);
   return picked;
 }

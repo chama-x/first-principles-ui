@@ -1,129 +1,153 @@
-# First-Principles UI
+# First Principles UI
 
-> Asymmetric focal gravity, OKLCH design tokens, and mechanical anti-clutter linters for AI coding agents.
+> **Taste, as math.** 56 measurable UI laws for AI coding agents, plus a browser verifier that proves your interface obeys them.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Zero Dependencies](https://img.shields.io/badge/Linter%20Deps-Zero-success.svg)](./scripts/lint.mjs)
-[![agentskills.io](https://img.shields.io/badge/Standard-agentskills.io-purple.svg)](https://agentskills.io)
-[![AAIF AGENTS.md](https://img.shields.io/badge/Standard-AGENTS.md-brightgreen.svg)](https://agents.md)
+[![CI](https://github.com/chama-x/first-principles-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/chama-x/first-principles-ui/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Laws](https://img.shields.io/badge/laws-56-black.svg)](./docs/LAWS.md)
+[![Benchmarks](https://img.shields.io/badge/benchmarks-14%2F14-success.svg)](./benchmarks/RESULTS.md)
+[![agentskills.io](https://img.shields.io/badge/standard-agentskills.io-purple.svg)](https://agentskills.io)
 
----
-
-## The Problem
-
-AI coding assistants default to predictable, cluttered UI patterns ("AI slop"):
-- **Card Soup:** Symmetric 3x3 grids where every card has identical weight, an SVG icon in a colored tile, an eyebrow, a number, a trend badge, and a "Learn more &rarr;" link.
-- **Nested Box Inception:** Bordered cards nested inside bordered containers with uncalibrated padding.
-- **Badge Explosions:** Every status, tag, or metric wrapped in a high-contrast pill badge.
-- **Missing Focal Point:** No clear visual hierarchy; the user's eye wanders with no obvious primary action or hero element.
-
-**First-Principles UI** enforces human-grade taste, asymmetric focal gravity, and strict subtractive razors through agent skills and deterministic validation tools.
-
----
-
-## Core Principles
-
-### 1. Asymmetric Focal Gravity
-Reject flat grids of equal-weight cards. Establish one dominant **Centerpiece stage (Rank 1)** commanding 40%–50% of visual weight in the first viewport.
-- **Hero Dominance (&ge; 2x):** Give Rank 1 at least 2x the grid span, height, or font size of Rank 2 blocks.
-- **Action Proximity:** Place the primary user action (Rank 2) directly beside or below the hero stage.
-
-### 2. The 80 / 15 / 5 Color Balance
-- **80% Background (`--bg`):** Quiet canvas surface with subtle warmth or tint.
-- **15% Surfaces (`--s1`, `--s2`):** Calm container backgrounds providing soft contrast without heavy borders.
-- **5% Vivid Accent (`--accent`):** Reserved strictly for primary call-to-action buttons and active exception states.
-
-```css
-:root {
-  --hue: 240; --accent-hue: 250; --r: 10px;
-  --bg: oklch(.98 .005 var(--hue));
-  --s1: oklch(.95 .008 var(--hue));
-  --s2: oklch(.915 .012 var(--hue));
-  --text: oklch(.16 .02 var(--hue));
-  --muted: oklch(.45 .018 var(--hue));
-  --line: oklch(.87 .01 var(--hue));
-  --accent: oklch(.48 .16 var(--accent-hue));
-  --on-accent: oklch(.99 0 0);
-  --danger: oklch(.52 .19 25);
-}
-```
-
-### 3. Anti-Clutter Subtractive Razor
-- **Max 3 Atoms Per Card:** A stat card holds at most 2–3 elements (e.g., `Big Number + 2–5 Word Label`).
-- **Max 1 Container Layer:** Never nest a bordered or shaded card inside another bordered container (`BoxDepth <= 2`).
-- **Zero Decorative Badges:** Max 1 plain indicator per card/view. Never wrap plain metadata in pill chips.
-- **Space Over Borders (&ge; 2x Gap Ratio):** Outer gaps between sections (`32px–64px`) must be at least 2x larger than inner gaps (`12px–16px`).
-- **Max 3 Header Items:** Navigation bars strictly contain Brand (left), Search/Context (center), and Primary Action (right).
-
----
-
-## Tooling Included
-
-### 1. Zero-Dependency Static Linter (`scripts/lint.mjs`)
-Scans TSX, JSX, and HTML files for visual defects, layout anti-patterns, nested container violations, and banned utility combinations.
+**[Lessons, demos & calculators →](https://chama-x.github.io/first-principles-ui-docs/)**
 
 ```bash
-node scripts/lint.mjs src/components/Hero.tsx src/pages/Index.tsx
+npx skills add chama-x/first-principles-ui
 ```
-
-### 2. Headless Playwright Ratio Detector (`scripts/check-ui-ratios.mjs`)
-Launches headless Chromium, evaluates computed DOM bounding boxes across desktop (`1280x800`) and mobile (`390x844`), and calculates:
-- First-viewport Hero Gravity Ratio (&ge; 2x requirement)
-- Box nesting depth (`BoxDepth <= 2`)
-- Pill/badge density per viewport
-- Horizontal overflow detection on mobile (`390px`)
-
-```bash
-node scripts/check-ui-ratios.mjs http://localhost:5173
-# Or run with JSON output for CI
-node scripts/check-ui-ratios.mjs ./dist/index.html --json
-```
-
-### 3. Concrete Pattern Reference (`references/polish-and-craft.md`)
-Visual and code walkthroughs comparing common AI failure modes with human-crafted alternatives across headers, Bento grids, typography, and interactive controls.
 
 ---
 
-## Repository Structure
+## Why
+
+AI agents design by vibes, so they all ship the same page: a flat grid of identical cards, an icon tile, an eyebrow, a number, a trend pill and a "Learn more →" on every one, boxes nested in boxes, and no clear place for the eye to land.
+
+Prompts that say "make it look premium" don't fix that. **Numbers do.** Every rule here is a threshold you can measure in a rendered page:
+
+| Instead of… | First Principles UI says… |
+| --- | --- |
+| "Make the hero stand out" | Rank 1 owns ≥ 2× the area of Rank 2 (Zipf-Lorenz dominance) |
+| "Use colour sparingly" | High-chroma fills (OKLCH C > 0.12) ≤ 8% of the viewport |
+| "Make text readable" | APCA \|Lc\| ≥ 75 for body text, ≥ 60 for large text |
+| "Don't clutter cards" | ≤ 3 atoms per compact card; no box nested in a box |
+| "Keep it responsive" | Zero horizontal scroll and cards ≥ 145px at 1280, 680 and 390px |
+| "Nice corners" | Nested radius: outer = inner + padding |
+| "Smooth motion" | No `transition: all`, no layout-property animation, no motion on high-frequency actions |
+
+## What the verifier tells you
+
+It opens the page in Chromium at desktop (1280×800), split-pane (680×900) and mobile (390×844), and every violation comes back with the element, the measured value, the threshold and the fix:
 
 ```text
-first-principles-ui/
-├── skills/
-│   └── first-principles-ui/
-│       └── SKILL.md            # Portable skill (agentskills.io spec)
-├── rules/
-│   └── first-principles-ui.md   # Antigravity & Gemini rule
-├── scripts/
-│   ├── lint.mjs                # Zero-dependency static code linter
-│   ├── check-ui-ratios.mjs     # Playwright DOM gravity & clutter detector
-│   └── scan-all-benchmarks.mjs # Multi-task benchmark verification script
-├── references/
-│   └── polish-and-craft.md     # In-depth bad vs good markup patterns
-├── archive/                    # Historical snapshots and earlier revisions
-├── AGENTS.md                   # AAIF agent instruction standard
-└── package.json
+✖ error apca-contrast LAW_07_APCA_CONTRAST · Color & contrast · verified
+  Readable text. threshold: |Lc| >= 75
+  • main > div.grid > div.card:nth-of-type(1) > span.eyebrow "Revenue" [desktop]
+    measured: Lc 49.8 at 13px/400
+    fix: Darken the text (or lighten the surface) to reach Lc 75; use the step-11/12 text token.
 ```
 
----
+That output is something an agent can act on in one pass, and something CI can fail on.
 
-## Usage with AI Coding Harnesses
+## The 56 laws
 
-### Google Antigravity & Gemini CLI
-Copy `rules/first-principles-ui.md` to `~/.gemini/config/rules/first-principles-ui.md` or place `skills/first-principles-ui/` in your workspace `.agents/skills/`.
+Five families, each linked to an interactive lesson. Full table with thresholds: **[docs/LAWS.md](./docs/LAWS.md)**.
 
-### Claude Code & Cursor
-Place `skills/first-principles-ui/SKILL.md` into your `.agents/skills/first-principles-ui/` or configure your project's `AGENTS.md`.
+- **Color & contrast (7):** APCA and WCAG contrast, OKLCH chroma budgets, Helmholtz-Kohlrausch luminance surge, dark-mode pill saliency, chart mark contrast, colour-blind-safe palettes.
+- **Layout (17):** Zipf hierarchy, bento anchor ≥ 35% with modulo-zero span closure, optical centring, card and table crush, horizontal overflow, ink collisions, truncation, layout shift, honest chart baselines and bubble areas.
+- **Information (8):** card density, repeated garnish, heading tautology, zero-bit copy, nav choice cap, fieldset chunking, spaghetti charts, dual axes.
+- **Type & data (9):** font-scale ratio, font-family bloat, display tracking, tabular numerals, table layout stability, iOS input zoom, orthography.
+- **Interaction (15):** target size, concentric radius, border/shadow exclusivity, alignment rails, proximity, prose measure, transition duration and easing, `transition: all`, hover capability gating, high-frequency motion, FLIP continuity.
 
----
+Each law is labelled by how it is checked:
+
+- **verified (37):** measured directly against the threshold.
+- **heuristic (19):** the measurement is exact, but choosing what to measure (which box is a card, which text is a label) involves judgement.
+- Behaviour that can't be read from a rendered page (gesture tracking, optimistic updates, spring physics) is written up as guidance and never reported as a violation.
+
+## Install
+
+### As an agent skill (Claude Code, Cursor, Codex, Gemini CLI, Antigravity)
+
+```bash
+npx skills add chama-x/first-principles-ui
+```
+
+Or copy `skills/first-principles-ui/` into your project's `.agents/skills/` (or `.claude/skills/`). For Antigravity / Gemini rules, copy `rules/first-principles-ui.md` into your rules folder. `AGENTS.md` works with any harness that reads it.
+
+### As a CLI
+
+```bash
+git clone https://github.com/chama-x/first-principles-ui
+cd first-principles-ui && npm install && npx playwright install chromium
+
+node scripts/verify.mjs http://localhost:5173          # live dev server
+node scripts/verify.mjs ./dist/index.html --json       # CI-friendly JSON
+node scripts/verify.mjs page.html --viewports mobile --only type
+node scripts/verify.mjs --list                         # every law and threshold
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `--json` | Machine-readable output |
+| `--viewports desktop,split,mobile` | Pick viewports (default: all three) |
+| `--only <id\|LAW_id\|slug\|category>` | Run a subset of laws, e.g. `--only layout,target-size` |
+| `--fail-on error\|warn` | Exit non-zero on errors only, or on warnings too (default) |
+
+Exit codes: `0` pass, `1` violations, `2` usage or runtime error.
+
+### Static linter (zero dependencies)
+
+A fast pre-render pass over TSX, JSX, HTML, Vue and Svelte for the most common tells: box-in-box nesting, flat `grid-cols-4`, missing `tabular-nums`, `overflow-x: hidden` on the root, tiny text, glow orbs, `transition: all`.
+
+```bash
+node scripts/lint.mjs src/**/*.tsx [--json]
+```
+
+It's a heuristic first pass. The verifier is the real gate.
+
+## Benchmarks
+
+14 fixture pairs, each a `bad.html` written the way AI-generated UI usually comes out and a `good.html` that fixes it: SaaS dashboard, pricing, settings form, landing hero, data table, bento grid, modal, mobile app screen, dark status board, charts, article, app header, command palette and KPI strip.
+
+**14/14 pass.** Bad pages trip 243 violations; good pages trip 0 at every viewport, and every one of the 56 laws fires on at least one bad page. See **[benchmarks/RESULTS.md](./benchmarks/RESULTS.md)**, or run it yourself:
+
+```bash
+npm run benchmark
+```
+
+The fixtures were written alongside the checks, so treat them as regression tests rather than an independent score. Real sites will surface more heuristic warnings.
+
+## How it fits with other skills
+
+First Principles UI is a verification layer, so it pairs well with skills that set a visual direction:
+
+- **Anthropic frontend-design** picks the aesthetic; this checks the result holds up.
+- **Impeccable** gives you critique and polish commands; this adds perceptual measurements in a real browser.
+- **Vercel web-design-guidelines** audits code against a checklist; this measures the rendered output.
+
+## Repository layout
+
+```text
+skills/first-principles-ui/SKILL.md   portable agent skill (agentskills.io)
+rules/first-principles-ui.md          Antigravity / Gemini rule
+AGENTS.md                             AGENTS.md instructions
+scripts/verify.mjs                    Playwright verifier (56 laws)
+scripts/laws/                         one module per law
+scripts/lint.mjs                      zero-dependency static linter
+scripts/check-ui-ratios.mjs           v1 hero-gravity checker (kept for compatibility)
+scripts/scan-all-benchmarks.mjs       benchmark runner
+benchmarks/                           fixtures and RESULTS.md
+docs/LAWS.md                          generated law table
+references/polish-and-craft.md        bad-vs-good markup patterns
+test/                                 node:test suite
+```
 
 ## Contributing
 
-1. Keep static checks zero-dependency in `scripts/lint.mjs`.
-2. Ensure browser assertions in `scripts/check-ui-ratios.mjs` test both desktop (`1280x800`) and mobile (`390x844`).
-3. Maintain documentation integrity.
-
----
+- One law per module in `scripts/laws/`, with `id`, `threshold`, `docsSlug` and a `check()` that returns the selector, measured value and fix.
+- Every new law needs a bad/good test page in `test/` and should fire on a benchmark fixture.
+- Regenerate the law table with `npm run docs:laws`; CI checks it is current.
+- Keep `scripts/lint.mjs` dependency-free.
+- `npm test` must pass on Node 18, 20 and 22.
 
 ## License
 
-[MIT](./LICENSE) &copy; 2026 Chamath Thiwanka
+[MIT](./LICENSE) © 2026 Chamath Thiwanka
