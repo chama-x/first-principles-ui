@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-tests:
+    name: Lint tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Linter tests (zero dependencies)
+        run: node --test test/lint.test.mjs
+
+  verifier:
+    name: Verifier tests + benchmarks (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Law docs are up to date
+        run: node scripts/gen-laws-doc.mjs --check
+      - name: Verifier tests
+        run: node --test test/verify-laws.test.mjs
+        env:
+          CI: 'true'
+      - name: Benchmarks (good pages pass, bad pages fail on intended laws)
+        run: node scripts/scan-all-benchmarks.mjs --no-write
+      - name: Verifier JSON smoke test
+        run: |
+          node scripts/verify.mjs benchmarks/fixtures/saas-dashboard/good.html --json > good.json
+          if node scripts/verify.mjs benchmarks/fixtures/saas-dashboard/bad.html --json > bad.json; then
+            echo "bad fixture should exit non-zero"; exit 1
+          fi
+          node -e "const g=require('./good.json'),b=require('./bad.json'); if(g.violations.length||!b.violations.length) process.exit(1)"
