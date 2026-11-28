@@ -6,3 +6,6 @@ dist/
 .playwright-cli/
 test-results/
 playwright-report/
+coverage/
+good.json
+bad.json

@@ -1,30 +1,66 @@
 {
   "name": "first-principles-ui",
-  "version": "1.0.0",
-  "description": "Asymmetric focal gravity, oklch design tokens, and mechanical anti-clutter linters for AI coding agents.",
+  "version": "2.0.0",
+  "description": "First-principles UI laws for AI coding agents: an agent skill, a zero-dependency linter, and a Playwright verifier that measures 56 layout, contrast, typography and motion laws.",
   "type": "module",
   "bin": {
     "first-principles-lint": "./scripts/lint.mjs",
+    "first-principles-verify": "./scripts/verify.mjs",
     "check-ui-ratios": "./scripts/check-ui-ratios.mjs"
   },
   "scripts": {
     "lint": "node scripts/lint.mjs",
+    "verify": "node scripts/verify.mjs",
     "check-ratios": "node scripts/check-ui-ratios.mjs",
-    "benchmark": "node scripts/scan-all-benchmarks.mjs"
+    "benchmark": "node scripts/scan-all-benchmarks.mjs",
+    "docs:laws": "node scripts/gen-laws-doc.mjs",
+    "test": "node --test test/lint.test.mjs test/verify-laws.test.mjs",
+    "test:lint": "node --test test/lint.test.mjs",
+    "test:verify": "node --test test/verify-laws.test.mjs"
+  },
+  "files": [
+    "skills/",
+    "rules/",
+    "references/",
+    "scripts/",
+    "docs/",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/chama-x/first-principles-ui.git"
   },
+  "homepage": "https://chama-x.github.io/first-principles-ui-docs/",
+  "bugs": {
+    "url": "https://github.com/chama-x/first-principles-ui/issues"
+  },
   "keywords": [
     "agentskills",
+    "agent-skills",
     "ai-agents",
+    "claude-code",
+    "cursor",
+    "codex",
     "ui-design",
+    "design-engineering",
+    "frontend-design",
     "anti-slop",
     "design-tokens",
     "oklch",
-    "antigravity",
-    "playwright"
+    "apca",
+    "wcag",
+    "accessibility",
+    "typography",
+    "layout",
+    "playwright",
+    "linter",
+    "visual-regression"
   ],
   "author": "Chamath Thiwanka (https://github.com/chama-x)",
   "license": "MIT",
@@ -35,5 +71,8 @@
     "playwright": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
   }
 }
