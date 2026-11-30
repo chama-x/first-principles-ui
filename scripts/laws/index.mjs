@@ -60,7 +60,31 @@ import * as L55 from './flip-continuity.mjs';
 
 export const DOCS_BASE = "https://chama-x.github.io/first-principles-ui-docs";
 
-export const LAWS = [L0, L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51, L52, L53, L54, L55].map((m) => ({ ...m, docs: `${DOCS_BASE}/${m.docsSlug}` }));
+// Scientific or engineering basis of each law, 1-3 words. "convention" marks a craft or platform rule
+// rather than a perceptual finding. Shown in docs/LAWS.md, --list and --explain.
+export const BASIS = {
+  'chroma-budget': 'Von Restorff effect', 'apca-contrast': 'APCA (Somers)', 'pill-boundary-saliency': "Weber's law",
+  'wcag-contrast': 'WCAG 2 luminance', 'hk-luminance-surge': 'Helmholtz-Kohlrausch', 'mark-luminance-contrast': 'WCAG non-text contrast',
+  'cvd-palette-separability': 'CVD simulation (OKLab)', 'zipf-hierarchy': "Zipf's law", 'modulo-zero-grid': 'Gestalt closure',
+  'flow-optical-center': 'Optical centre', 'bento-anchor': "Zipf's law", 'mobile-table-crush': 'Containment (convention)',
+  'cls-instability': 'Core Web Vitals CLS', 'container-query-mismatch': 'Containment (convention)', 'mobile-card-crush': 'Minimum legible width',
+  'horizontal-overflow': 'Containment (convention)', 'inline-truncate-noop': 'CSS spec', 'text-ink-collision': 'Crowding (Pelli)',
+  'uncontained-ink-bleed': 'Containment (convention)', 'log-bar-distortion': 'Cleveland & McGill', 'truncated-bar-baseline': 'Cleveland & McGill',
+  'bubble-radius-squaring': "Stevens's power law", 'viz-label-collision': 'Crowding (Pelli)', 'stress-data-containment': 'Containment (convention)',
+  'fieldset-overload': 'Chunking (Miller/Cowan)', 'card-density': 'Working memory (Cowan)', 'repeated-garnish': 'Information theory',
+  'heading-tautology': 'Information theory', 'nav-choice': 'Hick-Hyman law', 'spaghetti-series': 'Preattentive limits',
+  'dual-axis-ambiguity': 'Cleveland & McGill', 'zero-bit-copy': 'Shannon information', 'font-family-bloat': 'Typographic convention',
+  'font-scale-ratio': 'Weber-Fechner JND', 'display-tracking': 'Optical spacing', 'standalone-num-align': 'Gestalt continuity',
+  'table-layout-stability': 'Layout stability', 'tabular-nums': 'Columnar alignment', 'ios-input-zoom': 'iOS platform rule',
+  'bouma-crowding': 'Bouma crowding', 'orthography': 'Typographic convention', 'boundary-exclusivity': 'Gestalt common region',
+  'concentric-radius': 'Offset-curve geometry', 'header-collision': 'Gestalt proximity', 'alignment-rails': 'Gestalt continuity',
+  'gestalt-proximity': 'Gestalt proximity', 'target-size': "Fitts's law", 'prose-measure': 'Line-length research',
+  'transition-duration': 'Response-time limits', 'transition-all': 'Compositor cost', 'linear-easing': 'Physical motion',
+  'table-vertical-borders': 'Gestalt continuity', 'hover-capability-gate': 'Input capability (MQ4)', 'high-freq-motion': 'Response-time limits',
+  'spring-interruptibility': 'Direct manipulation', 'flip-continuity': 'Object constancy',
+};
+
+export const LAWS = [L0, L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51, L52, L53, L54, L55].map((m) => ({ ...m, basis: m.basis || BASIS[m.id] || 'convention', docs: `${DOCS_BASE}/${m.docsSlug}` }));
 
 export { GUIDANCE } from './guidance.mjs';
 

@@ -14,8 +14,8 @@
     "check-ratios": "node scripts/check-ui-ratios.mjs",
     "benchmark": "node scripts/scan-all-benchmarks.mjs",
     "docs:laws": "node scripts/gen-laws-doc.mjs",
-    "test": "node --test test/lint.test.mjs test/verify-laws.test.mjs",
-    "test:lint": "node --test test/lint.test.mjs",
+    "test": "node --test test/lint.test.mjs test/format.test.mjs test/verify-laws.test.mjs",
+    "test:lint": "node --test test/lint.test.mjs test/format.test.mjs",
     "test:verify": "node --test test/verify-laws.test.mjs"
   },
   "files": [

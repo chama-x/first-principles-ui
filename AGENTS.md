@@ -13,7 +13,8 @@ This repository ships UI design laws for coding agents, plus tools that measure 
 | Command | What it does |
 | --- | --- |
 | `node scripts/lint.mjs [--json] <files>` | Zero-dependency static scan of HTML/JSX/TSX/Vue/Svelte for substrate defects and AI tells. |
-| `node scripts/verify.mjs <url\|file> [--json] [--viewports desktop,split,mobile] [--only id,...] [--fail-on error\|warn]` | Renders the page in Chromium at 1280x800, 680x900 and 390x844 and measures all 56 laws. Exit 1 on violations. |
+| `node scripts/verify.mjs <url\|file> [--format agent\|json\|human] [--changed] [--max-violations N] [--viewports desktop,split,mobile] [--only id,...] [--fail-on error\|warn]` | Renders the page in Chromium at 1280x800, 680x900 and 390x844 and measures all 56 laws. Compact `agent` output by default off a TTY (see `docs/OUTPUT.md`); `--changed` reports only fixed/new/still since the last run. Exit 1 on violations. |
+| `node scripts/verify.mjs --explain <law>` | One law's threshold, escape hatch and docs, without rendering. |
 | `node scripts/verify.mjs --list` | Lists every law with its mode (verified/heuristic), severity and threshold. |
 | `npm run benchmark` | Runs the verifier over `benchmarks/fixtures/*/{bad,good}.html` and rewrites `benchmarks/RESULTS.md`. |
 | `npm test` | Linter tests plus a bad/good page per law. |

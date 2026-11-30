@@ -14,4 +14,4 @@ When building or modifying any UI, load `.agents/skills/first-principles-ui/SKIL
 - **Responsive:** cards ≥ 145px at 680px and 390px, zero horizontal scroll, no text collisions or broken ellipsis.
 - **Ergonomics & motion:** buttons ≥ 36×36 (28 in toolbars); hover gated by `(hover: hover) and (pointer: fine)`; transitions on transform/opacity only, ≤ 400ms, eased, never `all` or `linear`; overlays use interruptible transitions.
 - **Use standard primitives:** conventional, accessible buttons, inputs, dialogs and grids. Keep every requested field, filter and column.
-- **Verify before you finish:** `node scripts/lint.mjs <files>` then `node scripts/verify.mjs <url|file>`; fix every error in one pass, re-run once, stop.
+- **Verify before you finish:** `node scripts/lint.mjs <files>` then `node scripts/verify.mjs <url|file>`; fix every `[E]` line in one pass, re-run once with the printed `next:` command (`--changed`), stop.

@@ -20,8 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - name: Linter tests (zero dependencies)
-        run: node --test test/lint.test.mjs
+      - name: Linter + output-format tests (zero dependencies)
+        run: node --test test/lint.test.mjs test/format.test.mjs
 
   verifier:
     name: Verifier tests + benchmarks (Playwright)
@@ -49,4 +49,11 @@ jobs:
           if node scripts/verify.mjs benchmarks/fixtures/saas-dashboard/bad.html --json > bad.json; then
             echo "bad fixture should exit non-zero"; exit 1
           fi
-          node -e "const g=require('./good.json'),b=require('./bad.json'); if(g.violations.length||!b.violations.length) process.exit(1)"
+          node -e "const g=require('./good.json'),b=require('./bad.json'); if(g.violations.length||!b.violations.length||b.schema!=='fpui-verify/1') process.exit(1)"
+      - name: Verifier agent-format smoke test
+        run: |
+          node scripts/verify.mjs benchmarks/fixtures/saas-dashboard/good.html | grep -q '^fpui PASS'
+          if node scripts/verify.mjs benchmarks/fixtures/saas-dashboard/bad.html > bad.txt; then
+            echo "bad fixture should exit non-zero"; exit 1
+          fi
+          head -1 bad.txt | grep -q '^fpui FAIL'

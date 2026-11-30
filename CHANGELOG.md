@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Agent output format** (`--format agent`), the default when stdout is not a TTY. One verdict line, one line per law, one line per violation group; repeated siblings collapse into one group. On the benchmark bad pages it is 37–60% smaller than the v2.0 human output and 63–87% smaller than the v2.0 `--json` (saas-dashboard: 37.9 KB JSON → 5.0 KB). Documented in `docs/OUTPUT.md`.
+- `--changed`: reports only fixed / new / still violation groups since the last run on the same target, scoped to the laws checked. Stable group ids (`law#hhhh`).
+- `--max-violations N` (alias `--budget`) caps agent-format detail lines; `--explain <law>` prints one law without rendering; `--list` shows each law's scientific basis.
+- `test/format.test.mjs` (browser-free, runs on Node 18/20/22) and an agent-format smoke test in CI.
+
+### Changed
+- `--json` is now compact schema `fpui-verify/1`: law metadata once in `laws[]`, each violation carries `id` and only the fields that vary (`--pretty` to indent). `summary`, `violations[].law/selector/measured/viewports` and `checkErrors` keep their names. 21–51% smaller on the benchmark pages.
+
 ## [2.0.0] - 2026-11-28
 
 ### Added

@@ -42,7 +42,8 @@ Never stack `icon + eyebrow + number + trend pill + subtitle + "Details →"` in
 ## Part 3: Verify, fix once, stop
 ```bash
 node scripts/lint.mjs <files>                      # zero-dep static pass (JSX/HTML/Vue/Svelte)
-node scripts/verify.mjs <url|file.html>            # 56 laws at 1280x800, 680x900, 390x844
-node scripts/verify.mjs <url> --json --only card-density,zipf-hierarchy
+node scripts/verify.mjs <url|file.html>            # 56 laws at 1280x800, 680x900, 390x844 (compact agent output)
+node scripts/verify.mjs <url> --changed --only <laws from the "next:" line>   # re-run: only fixed/new/still
+node scripts/verify.mjs --explain <law>            # threshold, escape hatch, docs for one law
 ```
-The verifier needs Playwright (`npm i -D playwright && npx playwright install chromium`). Each violation gives the selector, the measured value, the threshold, a fix and a docs link. Fix every `error` in **one edit pass**, re-run once, then stop. Heuristic laws can misfire; use the escape hatch listed in `docs/LAWS.md` (e.g. `data-catalog` for a real product catalogue) rather than distorting the design.
+The verifier needs Playwright (`npm i -D playwright && npx playwright install chromium`). Line 1 is the verdict; each `[E]`/`[W]` line gives the law, threshold and fix, and each indented line a selector, the measured value and viewports (`docs/OUTPUT.md`). Fix every `[E]` in **one edit pass**, re-run once with the printed `next:` command, then stop. Heuristic laws can misfire; use the escape hatch listed in `docs/LAWS.md` (e.g. `data-catalog` for a real product catalogue) rather than distorting the design.

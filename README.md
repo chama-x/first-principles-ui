@@ -79,14 +79,20 @@ git clone https://github.com/chama-x/first-principles-ui
 cd first-principles-ui && npm install && npx playwright install chromium
 
 node scripts/verify.mjs http://localhost:5173          # live dev server
-node scripts/verify.mjs ./dist/index.html --json       # CI-friendly JSON
+node scripts/verify.mjs ./dist/index.html --json       # CI-friendly JSON (schema fpui-verify/1)
+node scripts/verify.mjs page.html --changed            # only what you fixed / broke since the last run
+node scripts/verify.mjs --explain target-size          # one law, no browser
 node scripts/verify.mjs page.html --viewports mobile --only type
 node scripts/verify.mjs --list                         # every law and threshold
 ```
 
 | Flag | Meaning |
 | --- | --- |
-| `--json` | Machine-readable output |
+| `--format agent\|json\|human` | Output format. Default: compact `agent` off a TTY, `human` on one ([docs/OUTPUT.md](docs/OUTPUT.md)) |
+| `--json` | Same as `--format json` (add `--pretty` to indent) |
+| `--changed` | Report only the delta since the last run on this target: fixed, new, still |
+| `--max-violations N` | Cap agent-format group lines (default 30, `0` = all) |
+| `--explain <law>` | Print one law's threshold, basis, escape hatch and docs |
 | `--viewports desktop,split,mobile` | Pick viewports (default: all three) |
 | `--only <id\|LAW_id\|slug\|category>` | Run a subset of laws, e.g. `--only layout,target-size` |
 | `--fail-on error\|warn` | Exit non-zero on errors only, or on warnings too (default) |
