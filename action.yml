@@ -1,0 +1,55 @@
+name: First Principles UI verify
+description: Run the 56-law First Principles UI verifier on a URL or HTML file and fail the job on violations. Output is compact, agent-readable text.
+author: chama-x
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  target:
+    description: URL (http/https/file) or path to an HTML file to verify.
+    required: true
+  fail-on:
+    description: "error or warn: which severity fails the step."
+    default: warn
+  only:
+    description: Comma-separated law ids or categories to check (default all).
+    default: ''
+  viewports:
+    description: "Comma-separated subset of desktop,split,mobile (default all)."
+    default: ''
+  max-violations:
+    description: Max violation groups printed (0 = all).
+    default: '30'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Install verifier and Chromium (from the action's own ref)
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci --silent --no-audit --no-fund
+        npx playwright install --with-deps chromium >/dev/null
+    - name: Verify
+      shell: bash
+      env:
+        FPUI_TARGET: ${{ inputs.target }}
+        FPUI_FAIL_ON: ${{ inputs.fail-on }}
+        FPUI_ONLY: ${{ inputs.only }}
+        FPUI_VIEWPORTS: ${{ inputs.viewports }}
+        FPUI_MAX: ${{ inputs.max-violations }}
+        FPUI_HOME: ${{ github.action_path }}
+      run: |
+        args=(--fail-on "$FPUI_FAIL_ON" --max-violations "$FPUI_MAX")
+        [ -n "$FPUI_ONLY" ] && args+=(--only "$FPUI_ONLY")
+        [ -n "$FPUI_VIEWPORTS" ] && args+=(--viewports "$FPUI_VIEWPORTS")
+        target="$FPUI_TARGET"
+        case "$target" in http*|file:*) ;; *) target="$GITHUB_WORKSPACE/$target";; esac
+        cd "$RUNNER_TEMP"
+        set +e
+        node "$FPUI_HOME/scripts/verify.mjs" "$target" "${args[@]}" | tee fpui.txt
+        code=${PIPESTATUS[0]}
+        { echo '```'; cat fpui.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        exit $code

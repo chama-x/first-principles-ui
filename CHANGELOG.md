@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - `--max-violations N` (alias `--budget`) caps agent-format detail lines; `--explain <law>` prints one law without rendering; `--list` shows each law's scientific basis.
 - `test/format.test.mjs` (browser-free, runs on Node 18/20/22) and an agent-format smoke test in CI.
 
+- **Reusable GitHub Action** (`action.yml`, `uses: chama-x/first-principles-ui@<ref>`): installs the verifier from the action's own ref, runs it on a file or URL, prints the agent-format report to the log and job summary, fails on violations. Self-tested in CI against the good/bad fixtures.
+
 ### Changed
 - `--json` is now compact schema `fpui-verify/1`: law metadata once in `laws[]`, each violation carries `id` and only the fields that vary (`--pretty` to indent). `summary`, `violations[].law/selector/measured/viewports` and `checkErrors` keep their names. 21–51% smaller on the benchmark pages.
 

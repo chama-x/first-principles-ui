@@ -57,3 +57,23 @@ jobs:
             echo "bad fixture should exit non-zero"; exit 1
           fi
           head -1 bad.txt | grep -q '^fpui FAIL'
+
+  action:
+    name: Reusable action (self-test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Good page passes
+        uses: ./
+        with:
+          target: benchmarks/fixtures/saas-dashboard/good.html
+      - name: Bad page fails
+        id: bad
+        continue-on-error: true
+        uses: ./
+        with:
+          target: benchmarks/fixtures/saas-dashboard/bad.html
+          max-violations: '5'
+      - name: Bad page must have failed the step
+        if: steps.bad.outcome != 'failure'
+        run: echo "action should fail on bad fixture"; exit 1

@@ -99,6 +99,18 @@ node scripts/verify.mjs --list                         # every law and threshold
 
 Exit codes: `0` pass, `1` violations, `2` usage or runtime error.
 
+### As a GitHub Action (agent CI loop)
+
+```yaml
+- uses: actions/checkout@v4
+- uses: chama-x/first-principles-ui@main   # pin a tag or sha for stability
+  with:
+    target: dist/index.html        # or an http(s) URL of a preview deploy
+    fail-on: error                 # error | warn (default warn)
+```
+
+Inputs: `target`, `fail-on`, `only`, `viewports`, `max-violations`. The compact agent-format report is printed in the log and the job summary, so a coding agent reading the failed run gets the fix list directly.
+
 ### Static linter (zero dependencies)
 
 A fast pre-render pass over TSX, JSX, HTML, Vue and Svelte for the most common tells: box-in-box nesting, flat `grid-cols-4`, missing `tabular-nums`, `overflow-x: hidden` on the root, tiny text, glow orbs, `transition: all`.
