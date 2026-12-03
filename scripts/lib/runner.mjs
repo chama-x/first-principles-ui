@@ -99,7 +99,11 @@ export async function verify(target, opts = {}) {
       await context.addInitScript(CLS_INIT);
       const page = await context.newPage();
       try {
-        await page.goto(url, { waitUntil: 'load', timeout: opts.timeout || 30000 });
+        // domcontentloaded is the hard gate; `load` is best-effort so pages with a hanging
+        // beacon/image/stream are still verified instead of failing the whole run.
+        const t = opts.timeout || 30000;
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: t });
+        await page.waitForLoadState('load', { timeout: Math.min(t, 8000) }).catch(() => {});
         await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
         await page.waitForTimeout(opts.settleMs ?? 400);
         await page.evaluate(HELPERS);

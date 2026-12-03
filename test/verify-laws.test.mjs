@@ -70,3 +70,18 @@ for (const law of LAWS) {
     assert.deepEqual(good.violations.map((v) => `${v.selector}: ${v.measured}`), [], `expected ${law.id} to pass the good page`);
   });
 }
+
+test('page that never fires load (hanging subresource) is still verified', async (t) => {
+  if (skip) return t.skip(skip);
+  const http = await import('node:http');
+  const srv = http.createServer((q, r) => {
+    if (q.url === '/hang.png') { r.writeHead(200, { 'content-type': 'image/png' }); r.write('x'); return; }
+    r.setHeader('content-type', 'text/html');
+    r.end('<html><body><main><h1>Hi</h1><img src="/hang.png" width="10" height="10" alt=""></main></body></html>');
+  });
+  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  try {
+    const res = await verify(`http://127.0.0.1:${srv.address().port}/`, { browser, viewports: ['desktop'] });
+    assert.ok(res.summary, 'got a result instead of a goto timeout');
+  } finally { srv.closeAllConnections?.(); srv.close(); }
+});

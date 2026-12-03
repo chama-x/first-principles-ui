@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- Pages that never fire `load` (hanging beacon, image or stream) no longer hard-fail after 30 s: navigation gates on `domcontentloaded`, `load` is waited for best-effort (8 s max). Repro page: 30 s failure -> verified in ~9 s.
+
 ### Added
 - **Agent output format** (`--format agent`), the default when stdout is not a TTY. One verdict line, one line per law, one line per violation group; repeated siblings collapse into one group. On the benchmark bad pages it is 37–60% smaller than the v2.0 human output and 63–87% smaller than the v2.0 `--json` (saas-dashboard: 37.9 KB JSON → 5.0 KB). Documented in `docs/OUTPUT.md`.
 - `--changed`: reports only fixed / new / still violation groups since the last run on the same target, scoped to the laws checked. Stable group ids (`law#hhhh`).
