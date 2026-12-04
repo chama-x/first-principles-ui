@@ -106,3 +106,10 @@ test('parseArgs: agent off a TTY, human on a TTY, --json alias, validation', () 
   assert.throws(() => parseArgs(['--format', 'xml']));
   assert.throws(() => parseArgs(['--max-violations', '-1']));
 });
+
+test('hatch warnings surface in agent and json output', () => {
+  const r = { ...res([]), hatchWarnings: [{ attr: 'data-mode="showcase"', count: 1, pct: 100, root: true }] };
+  assert.match(formatAgent(r), /^\? hatch data-mode="showcase" on <html>\/<body>/m);
+  assert.equal(toJson(r).hatchWarnings.length, 1);
+  assert.equal('hatchWarnings' in toJson(res([])), false);
+});

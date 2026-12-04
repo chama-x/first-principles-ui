@@ -13,6 +13,27 @@ export const VIEWPORTS = {
   mobile: { name: 'mobile', width: 390, height: 844 },
 };
 
+// Escape-hatch audit: attributes that exempt content from laws. Flags blanket use (gaming).
+const HATCHES = '[data-viz], [data-mono], [data-onboarding], [data-art-canvas], [data-desktop-only], [data-mode="showcase"], [data-mode="expressive"], [data-mode="workspace"]';
+const HATCH_AUDIT = `((sel) => {
+  const de = document.documentElement;
+  const total = Math.max(1, de.scrollWidth * de.scrollHeight);
+  const out = [];
+  const byAttr = {};
+  for (const el of document.querySelectorAll(sel)) {
+    const attr = (sel.split(', ').find((s) => el.matches(s)) || '').replace(/[\\[\\]]/g, '');
+    (byAttr[attr] = byAttr[attr] || []).push(el);
+  }
+  for (const [attr, els] of Object.entries(byAttr)) {
+    const top = els.filter((e) => !els.some((o) => o !== e && o.contains(e)));
+    const area = top.reduce((n, e) => { const r = e.getBoundingClientRect(); return n + r.width * r.height; }, 0);
+    const pct = Math.round(Math.min(1, area / total) * 100);
+    const root = top.some((e) => e === de || e === document.body);
+    if (root || pct >= 60) out.push({ attr, count: els.length, pct, root });
+  }
+  return out;
+})(${JSON.stringify(HATCHES)})`;
+
 // Collect layout-shift entries from the first paint on.
 const CLS_INIT = `(() => {
   window.__fpuiCLS = { value: 0, sources: [] };
@@ -92,6 +113,7 @@ export async function verify(target, opts = {}) {
   const browser = opts.browser || (await launchBrowser());
   const raw = [];
   const errors = [];
+  const hatchMap = new Map();
   try {
     for (const name of vpNames) {
       const vp = VIEWPORTS[name];
@@ -107,6 +129,9 @@ export async function verify(target, opts = {}) {
         await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
         await page.waitForTimeout(opts.settleMs ?? 400);
         await page.evaluate(HELPERS);
+        try {
+          for (const h of await page.evaluate(HATCH_AUDIT)) hatchMap.set(h.attr, { ...(hatchMap.get(h.attr) || {}), ...h, pct: Math.max(h.pct, (hatchMap.get(h.attr) || {}).pct || 0) });
+        } catch { /* audit is best effort */ }
         for (const law of laws) {
           if (!law.viewports.includes(name)) continue;
           try {
@@ -136,7 +161,7 @@ export async function verify(target, opts = {}) {
     lawsChecked: laws.length,
     lawsViolated: [...new Set(violations.map((v) => v.law))],
   };
-  return { target, url, viewports: vpNames, violations, summary, checkErrors: errors };
+  return { target, url, viewports: vpNames, violations, summary, checkErrors: errors, hatchWarnings: [...hatchMap.values()] };
 }
 
 export { LAWS };

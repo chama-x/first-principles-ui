@@ -28,6 +28,8 @@ next: fix, then re-run with --changed --only tabular-nums,alignment-rails
 - `--max-violations N` (alias `--budget`, default 30, `0` = all) caps the group lines; the rest is summarised as `+N more groups hidden`.
 - `! <law>@<vp>: <error>` lines report a law that crashed on this page; the other laws still ran.
 
+A line starting `? hatch` means an escape-hatch attribute exempts most of the page (e.g. `data-mode="showcase"` on `<body>`); it does not change the verdict, but scope the attribute to the element that needs it.
+
 ## The fix loop: `--changed`
 
 Every run stores its group ids per target (in `$FPUI_CACHE_DIR`, default the OS temp dir). With `--changed`, line 1 adds `delta: X fixed, Y new, Z still`, then:

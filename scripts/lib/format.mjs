@@ -128,6 +128,7 @@ export function formatAgent(res, opts = {}) {
   }
   if (hidden) lines.push(`+${hidden} more groups hidden (--max-violations 0 shows all; --only <law> narrows)`);
   for (const e of res.checkErrors) lines.push(`! ${e.law}@${VP_SHORT[e.viewport] || e.viewport}: ${e.error}`);
+  for (const h of res.hatchWarnings || []) lines.push(`? hatch ${h.attr} ${h.root ? 'on <html>/<body>' : `covers ${h.pct}% of page`}: exempts laws wholesale; scope it to the specific element`);
   if (status === 'FAIL' && !d) lines.push('next: fix, then re-run with --changed --only ' + grouped.map((L) => L.law).join(','));
   return lines.join('\n');
 }
@@ -162,6 +163,7 @@ export function toJson(res, grouped, changed) {
       return o;
     }),
     checkErrors: res.checkErrors,
+    ...(res.hatchWarnings && res.hatchWarnings.length ? { hatchWarnings: res.hatchWarnings } : {}),
     ...(changed ? { delta: changed } : {}),
   };
 }
