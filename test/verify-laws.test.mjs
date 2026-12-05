@@ -85,3 +85,19 @@ test('page that never fires load (hanging subresource) is still verified', async
     assert.ok(res.summary, 'got a result instead of a goto timeout');
   } finally { srv.closeAllConnections?.(); srv.close(); }
 });
+
+test('contrast over gradients: flags only when text fails against every stop', async (t) => {
+  if (skip) return t.skip(skip);
+  const run = async (name, css, body) => {
+    const f = join(dir, `grad-${name}.html`);
+    writeFileSync(f, page({ css, body }));
+    return verify(f, { browser, only: ['wcag-contrast', 'apca-contrast'], viewports: ['desktop'], settleMs: 30 });
+  };
+  const g = 'linear-gradient(90deg,#f5f5f5,#e0e0e0)';
+  const bad = await run('bad', `.h{background:${g};padding:24px}p{color:#bbb}`, '<div class="h"><p>Pale on pale gradient</p></div>');
+  assert.ok(bad.violations.some((v) => v.law === 'wcag-contrast'), 'text failing on every stop is flagged');
+  const mixed = await run('mixed', '.h{background:linear-gradient(90deg,#111,#f5f5f5);padding:24px}p{color:#444}', '<div class="h"><p>Passes on one end</p></div>');
+  assert.deepEqual(mixed.violations.filter((v) => v.law === 'wcag-contrast').map((v) => v.measured), [], 'partial failure over a gradient stays silent (no guessing)');
+  const img = await run('img', '.h{background:url(x.png),linear-gradient(#fff,#eee);padding:24px}p{color:#bbb}', '<div class="h"><p>Image layer</p></div>');
+  assert.deepEqual(img.violations.filter((v) => v.law === 'wcag-contrast'), [], 'url() layers stay unresolvable and skipped');
+});

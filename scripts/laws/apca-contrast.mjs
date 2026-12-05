@@ -25,9 +25,12 @@ export async function check(page, ctx) {
       const s = H.cs(el);
       const size = parseFloat(s.fontSize), weight = parseInt(s.fontWeight, 10) || 400;
       if (size < 12) continue;
-      const bg = H.effectiveBg(el);
-      if (!bg) continue;
-      const fg = H.blend(H.parseColor(s.color), bg);
+      const bgs = H.effectiveBgs(el);
+      if (!bgs) continue;
+      const fgc = H.parseColor(s.color);
+      // Over a gradient, report only when the text fails against every stop (best case still fails).
+      const bg = bgs.map((b) => ({ b, l: Math.abs(H.apcaLc(H.blend(fgc, b), b)) })).sort((x, y) => y.l - x.l)[0].b;
+      const fg = H.blend(fgc, bg);
       const lc = Math.abs(H.apcaLc(fg, bg));
       const bold = weight >= 700;
       const min = size >= 24 || (bold && size >= 18.5) ? 45 : size >= 18 || (bold && size >= 14) ? 60 : 75;

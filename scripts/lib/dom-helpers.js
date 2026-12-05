@@ -172,6 +172,34 @@ window.__fpui = (() => {
     return out;
   }
 
+  // Gradient-aware variant: when the nearest background-image is a single, url-free gradient with parseable colour stops,
+  // return every stop composited over what sits beneath it. Returns null if nothing resolvable; a plain effectiveBg result
+  // is returned as a one-element list. Callers flag only when text fails against ALL stops (definite failure, no guesses).
+  function effectiveBgs(el) {
+    const flat = effectiveBg(el);
+    if (flat) return [flat];
+    let p = el;
+    while (p && p.nodeType === 1) {
+      const s = cs(p);
+      if (hasBgImage(s)) {
+        const img = s.backgroundImage;
+        if (/url\(|image-set|element\(|paint\(/i.test(img) || (img.match(/gradient\(/g) || []).length !== 1) return null;
+        if ((s.backgroundClip || '').includes('text') || (s.webkitBackgroundClip || '').includes('text')) return null;
+        const toks = img.match(/rgba?\([^)]*\)|oklch\([^)]*\)|oklab\([^)]*\)|color\([^)]*\)|hsla?\([^)]*\)|#[0-9a-f]{3,8}\b/gi);
+        if (!toks || toks.length < 2) return null;
+        const stops = toks.map(parseColor);
+        // underlay: this element's own colour, then ancestors
+        const under = p.parentElement ? effectiveBg(p.parentElement) : [255, 255, 255, 1];
+        if (!under) return null;
+        const own = parseColor(s.backgroundColor);
+        const base = own[3] > 0 ? blend(own, under) : under;
+        return stops.map((c) => blend(c, base));
+      }
+      p = p.parentElement;
+    }
+    return null;
+  }
+
   function parentBg(el) { return el.parentElement ? effectiveBg(el.parentElement) : [255, 255, 255, 1]; }
 
   function colorDiff(a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); }
@@ -359,7 +387,7 @@ window.__fpui = (() => {
 
   return {
     parseColor, blend, relLum, wcagRatio, apcaLc, toOklab, toOklch, deuteranopia, cs, isVisible, ownText, textRects,
-    unionRect, overlap, textElements, allVisible, effectiveBg, parentBg, colorDiff, borderSides, parseShadows, isBoxy,
+    unionRect, overlap, textElements, allVisible, effectiveBg, effectiveBgs, parentBg, colorDiff, borderSides, parseShadows, isBoxy,
     cardGroups, rowsOf, selector, snippet, closestMatch, pageMode, isDarkPage, msList, numericText, stylesheetRules,
     keyframes, linReg, axisColumns, round, hasBgImage, v,
   };

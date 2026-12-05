@@ -23,9 +23,12 @@ export async function check(page, ctx) {
     for (const el of H.textElements()) {
       if (el.closest('svg, [aria-hidden="true"]') || el.matches(':disabled, [aria-disabled="true"]')) continue;
       const s = H.cs(el);
-      const bg = H.effectiveBg(el);
-      if (!bg) continue;
-      const fg = H.blend(H.parseColor(s.color), bg);
+      const bgs = H.effectiveBgs(el);
+      if (!bgs) continue;
+      const fgc = H.parseColor(s.color);
+      // Over a gradient, report only when the text fails against every stop (best case still fails).
+      const bg = bgs.map((b) => ({ b, r: H.wcagRatio(H.blend(fgc, b), b) })).sort((x, y) => y.r - x.r)[0].b;
+      const fg = H.blend(fgc, bg);
       const size = parseFloat(s.fontSize), weight = parseInt(s.fontWeight, 10) || 400;
       const large = size >= 24 || (size >= 18.66 && weight >= 700);
       const min = large ? 3 : 4.5;
