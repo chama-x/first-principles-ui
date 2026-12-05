@@ -1,6 +1,6 @@
 {
   "name": "first-principles-ui",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "First-principles UI laws for AI coding agents: an agent skill, a zero-dependency linter, and a Playwright verifier that measures 56 layout, contrast, typography and motion laws.",
   "type": "module",
   "bin": {

@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-05
+
 ### Changed
 - **Contrast over gradients**: `wcag-contrast` and `apca-contrast` used to skip any text on a gradient (silent false negatives). Single url-free gradients with parseable stops are now resolved per stop; a violation is reported only when the text fails against *every* stop, so partial overlaps never cause false positives. Images/multi-layer backgrounds still skipped. +1 test (82). Benchmark unchanged 14/14, 56/56.
 
